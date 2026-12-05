@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Michigan Money Saver — Airgun Parts &amp; Pieces</title>
+    <style>
+      * { box-sizing: border-box; }
+      /* Living background — northern Michigan classifieds country (MMS world):
+         a two-lane road past barns and porches at first light, a pickup rolling
+         by, yard pines swaying. Animated scene built in this page's own code;
+         generated background clips are PENDING-GENERATION (see build record).
+         Canvas sits fixed behind the glass plates and never blocks the picker. */
+      #mms-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+      body { margin: 0; background: #22301f; color: #23281f; font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.55; }
+      header, main, footer { position: relative; z-index: 1; }
+      header { background: rgba(94, 38, 28, 0.90); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #f7f1e3; padding: 28px 20px 24px; border-bottom: 3px solid rgba(201, 162, 39, 0.9); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+      header .wrap { max-width: 880px; margin: 0 auto; }
+      header h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.2; font-weight: bold; letter-spacing: 0.2px; }
+      header p { margin: 0; font-size: 18px; color: #e8dfc8; max-width: 640px; }
+      main { max-width: 880px; margin: 0 auto; padding: 8px 20px 40px; }
+      section { margin-top: 26px; background: rgba(255, 253, 246, 0.92); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(216, 207, 174, 0.9); border-radius: 12px; padding: 20px 22px 10px; box-shadow: 0 8px 24px rgba(20, 14, 6, 0.28); animation: plate-in 0.7s ease both; }
+      section:nth-of-type(2) { animation-delay: 0.06s; } section:nth-of-type(3) { animation-delay: 0.12s; } section:nth-of-type(4) { animation-delay: 0.18s; } section:nth-of-type(5) { animation-delay: 0.24s; } section:nth-of-type(6) { animation-delay: 0.30s; } section:nth-of-type(7) { animation-delay: 0.36s; }
+      @keyframes plate-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+      @media (prefers-reduced-motion: reduce) { section { animation: none; } }
+      h2 { font-size: 23px; margin: 0 0 6px; color: #5e261c; }
+      .gold-rule { border: 0; border-top: 3px solid #c9a227; margin: 0 0 14px; }
+      p { margin: 0 0 12px; } ul { margin: 0 0 12px; padding-left: 22px; } li { margin-bottom: 6px; }
+      .promise { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 4px; }
+      .promise .box { background: rgba(255, 253, 246, 0.96); border: 2px solid #5e261c; border-radius: 6px; padding: 16px 14px 12px; text-align: center; }
+      .promise .big { display: block; font-size: 30px; font-weight: bold; color: #5e261c; line-height: 1.1; margin-bottom: 6px; }
+      .promise .small { display: block; font-size: 15px; line-height: 1.4; }
+      .switcher { display: flex; gap: 10px; margin: 14px 0 12px; flex-wrap: wrap; }
+      .switcher button { font-family: inherit; font-size: 17px; font-weight: bold; min-height: 44px; padding: 10px 22px; border: 2px solid #5e261c; border-radius: 6px; background: #fffdf6; color: #5e261c; cursor: pointer; }
+      .switcher button.active { background: #5e261c; color: #f7f1e3; }
+      .grade-text { background: #fffdf6; border: 1px solid #d8cfae; border-radius: 6px; padding: 16px 18px; }
+      .grade-text p { margin: 0; }
+      .table-note { font-size: 15px; color: #4a4f42; margin-bottom: 10px; }
+      table { width: 100%; border-collapse: collapse; background: #fffdf6; border: 1px solid #d8cfae; }
+      th, td { text-align: left; vertical-align: top; padding: 11px 12px; border-bottom: 1px solid #e3dcc2; font-size: 16px; }
+      thead th { background: #5e261c; color: #f7f1e3; font-size: 15px; letter-spacing: 0.4px; }
+      tbody tr:last-child td { border-bottom: 0; }
+      td.part { font-weight: bold; color: #5e261c; }
+      .under-table { margin-top: 12px; font-size: 15px; color: #4a4f42; }
+      .deal-board { background: rgba(239, 230, 207, 0.94); border: 2px dashed #8a6d1f; }
+      .deal-board h2 { color: #6b5310; }
+      .deal { background: #fffdf6; border: 1px solid #c9b877; border-radius: 6px; padding: 14px 18px 6px; margin-bottom: 14px; }
+      .deal-part { font-weight: bold; color: #5e261c; font-size: 18px; margin-bottom: 8px; }
+      footer { border-top: 3px solid #c9a227; background: rgba(94, 38, 28, 0.92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #e8dfc8; padding: 20px; text-align: center; font-size: 15px; }
+      @media (max-width: 700px) {
+        header h1 { font-size: 27px; } .promise { grid-template-columns: repeat(2, 1fr); } section { padding: 16px 14px 8px; }
+        table, thead, tbody, tr, th, td { display: block; } thead { display: none; }
+        tbody tr { border-bottom: 2px solid #d8cfae; padding: 10px 0 6px; }
+        td { border-bottom: 0; padding: 3px 12px; }
+        td.lanes::before { content: "Picker lanes: "; font-weight: bold; color: #4a4f42; }
+        td.read::before { content: "First-pass landed read: "; font-weight: bold; color: #4a4f42; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="mms-bg" aria-hidden="true"></canvas>
+    <header>
+      <div class="wrap">
+        <h1>Michigan Money Saver — Airgun Parts &amp; Pieces</h1>
+        <p>The classifieds face of the parts program — airgun parts and pieces, with the price landed for you, right here in northern Michigan.</p>
+      </div>
+    </header>
+    <main>
+      <section>
+        <h2>What it is</h2>
+        <hr class="gold-rule" />
+        <p>You say the part you need in your own words. Our picker has already gone out and compared the prices for you. The part ships direct from an American warehouse to your door.</p>
+        <p>This is the Michigan Money Saver door of the same program the parts page runs on: plan the repair, order the part, and pay less than the shelf price for waiting a short, promised time. No driving store to store. No wondering who has it or what it costs after shipping.</p>
+      </section>
+      <section>
+        <h2>How the picker works</h2>
+        <hr class="gold-rule" />
+        <p>The picker checks the shelves you would check yourself, and more:</p>
+        <ul>
+          <li>The big stores: Walmart, Advance, and Pro Parts.</li>
+          <li>The maker itself — Crosman, Umarex, and that class of maker.</li>
+          <li>Airgun retailers, like Pyramyd AIR and Airgun Depot.</li>
+          <li>Online distributors.</li>
+          <li>General marketplaces — eBay first among them. The pickers run eBay like any other lane.</li>
+        </ul>
+        <p>The price you see is the <strong>best landed price</strong>. That means the whole price, with shipping already in it. There is no extra shipping charge added later.</p>
+        <p>Shipping is free from your seat, because it is already baked into the landed price. And every purchase earns <strong>purchase points</strong>.</p>
+      </section>
+      <section>
+        <h2>The promise, in four numbers</h2>
+        <hr class="gold-rule" />
+        <div class="promise">
+          <div class="box"><span class="big">2 days</span><span class="small">Parts land in 2 days from an American warehouse, shipped.</span></div>
+          <div class="box"><span class="big">72 hours</span><span class="small">The program window: 72 hours from order to door.</span></div>
+          <div class="box"><span class="big">Day 5</span><span class="small">At day 5, a human being takes hold of your order.</span></div>
+          <div class="box"><span class="big">7 days</span><span class="small">Never more than 7 days. Ever.</span></div>
+        </div>
+        <p style="margin-top: 14px;">The price you see is the whole price — tax, shipping, and every cost behind the part are already figured in, and nothing is added at the end. The part is already landed in the United States, duty paid, ready to ship.</p>
+        <p>Your order turns around in the time printed with the listing — and nothing on this assembly takes longer than 14 days.</p>
+      </section>
+      <section>
+        <h2>How we stand</h2>
+        <hr class="gold-rule" />
+        <p><strong>We never touch a part, and we never pay for shipping.</strong> The drop-ship assembly carries the part from the warehouse straight to your door.</p>
+        <p>What we carry is the price, the page, the guarantee, and the day-5 human being. That is our whole job, and we stand behind it.</p>
+      </section>
+      <section>
+        <h2>The grade, in your own words</h2>
+        <hr class="gold-rule" />
+        <p>When you ask for a part, you say the grade in your own query words. There are two grades:</p>
+        <div class="switcher">
+          <button type="button" id="btn-oem" class="active" onclick="showGrade('oem')">OEM replacement</button>
+          <button type="button" id="btn-generic" onclick="showGrade('generic')">Generic</button>
+        </div>
+        <div class="grade-text">
+          <p id="grade-text"><strong>OEM replacement</strong> means the part made to the original maker's standard — the same part the maker put in the gun, or the maker's own replacement for it. If you ask for OEM, the picker looks for OEM. Nothing else gets quietly put in its place.</p>
+        </div>
+        <p style="margin-top: 12px;">The picker never quietly swaps one grade for the other. The grade you ask for is the grade the picker hunts.</p>
+      </section>
+      <section>
+        <h2>The picker table</h2>
+        <hr class="gold-rule" />
+        <p class="table-note">Picker first pass — checked December 4, 2026. These are the staple airgun parts, the lanes the picker runs for each one, and the first-pass landed read.</p>
+        <table>
+          <thead><tr><th>Part</th><th>Picker lanes</th><th>First-pass landed read</th></tr></thead>
+          <tbody>
+            <tr><td class="part">12-gram CO2 cartridges, 40-count box (Crosman Powerlet)</td><td class="lanes">Walmart · the maker (Crosman) · airgun retailers · distributors</td><td class="read">$18.63 at KYGUNCO — checked December 4, 2026</td></tr>
+            <tr><td class="part">.177 caliber pellets, domed, 1,250-count box (Crosman Premier)</td><td class="lanes">the maker (Crosman) · airgun retailers · distributors · marketplaces</td><td class="read">$25.99 at KYGUNCO — checked December 4, 2026</td></tr>
+            <tr><td class="part">Rifle magazine — Benjamin Marauder .22, 10-shot</td><td class="lanes">the maker (Benjamin/Crosman) · airgun retailers · distributors</td><td class="read">$15.02 at KYGUNCO — checked December 4, 2026</td></tr>
+            <tr><td class="part">PCP hand pump, 4,500 psi, with filter</td><td class="lanes">airgun retailers · the maker · distributors · marketplaces</td><td class="read">$60.90 at VEVOR — checked December 4, 2026</td></tr>
+            <tr><td class="part">.22 caliber pellets, 500-count tin</td><td class="lanes">the maker · airgun retailers · distributors · marketplaces</td><td class="read">Picker runs at order time</td></tr>
+            <tr><td class="part">Seal and O-ring kit (the rubber rings that keep the air in)</td><td class="lanes">the maker · airgun retailers · distributors · marketplaces</td><td class="read">Picker runs at order time</td></tr>
+            <tr><td class="part">Mainspring for a break-barrel rifle</td><td class="lanes">the maker · airgun retailers · distributors</td><td class="read">Picker runs at order time</td></tr>
+            <tr><td class="part">Valve and valve stem (PCP and CO2 guns)</td><td class="lanes">the maker · airgun retailers · distributors</td><td class="read">Picker runs at order time</td></tr>
+            <tr><td class="part">Fill probe and adapter set (how the air gets in)</td><td class="lanes">airgun retailers · the maker · distributors · marketplaces</td><td class="read">Picker runs at order time</td></tr>
+            <tr><td class="part">Pump filter — oil-water and moisture filter for hand pumps</td><td class="lanes">airgun retailers · distributors · marketplaces</td><td class="read">Picker runs at order time</td></tr>
+            <tr><td class="part">Scope mounts and rings (11mm dovetail and Picatinny)</td><td class="lanes">Walmart · airgun retailers · distributors · marketplaces</td><td class="read">Picker runs at order time</td></tr>
+            <tr><td class="part">88/90-gram CO2 cartridges (the big ones, for rifles that take them)</td><td class="lanes">Walmart · the maker · airgun retailers · distributors</td><td class="read">Picker runs at order time</td></tr>
+          </tbody>
+        </table>
+        <p class="under-table">Prices move; a first-pass read is the picker's read on the day it was checked — the picker runs again at order time and the price it lands then is the price paid.</p>
+      </section>
+      <section class="deal-board">
+        <h2>Sourced deals — the deal board</h2>
+        <hr class="gold-rule" />
+        <p>These are straight deals the picker found on eBay. They are shown with their real terms — price plus postage equals the landed figure, and the seller's own delivery window.</p>
+        <p>A deal sits on this board, not under the program promise, when its delivery window cannot carry the 72-hour program — no marketplace deal gets dressed in a guarantee it cannot keep.</p>
+        <div class="deal">
+          <p class="deal-part">PCP hand pump, 4,500 psi (VEVOR, 3-stage/4-stage)</p>
+          <ul class="deal-facts">
+            <li><strong>Source:</strong> eBay</li>
+            <li><strong>Landed:</strong> $49.90 — that is $49.90 price plus $0.00 postage (free standard shipping)</li>
+            <li><strong>Ships from:</strong> Perth Amboy, New Jersey, United States</li>
+            <li><strong>Seller's delivery window:</strong> estimated December 8–12, read on December 4, 2026</li>
+            <li><strong>Why it is on the board:</strong> the window runs past the 72-hour program, so the program promise does not cover it — the deal is real, the terms are the seller's own.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer>Michigan Money Saver — Airgun Parts &amp; Pieces · An Apex Air Solutions program · Parts search runs through the Michigan Money Saver picker program.</footer>
+    <script>
+      var gradeText = {
+        oem: "<strong>OEM replacement</strong> means the part made to the original maker's standard — the same part the maker put in the gun, or the maker's own replacement for it. If you ask for OEM, the picker looks for OEM. Nothing else gets quietly put in its place.",
+        generic: "<strong>Generic</strong> means the part that does the same job without the maker's name on it. It fits and it works the same way, and it usually costs less. If you ask for Generic, the picker looks for Generic — and it will not quietly hand you an OEM part at an OEM price instead."
+      };
+      function showGrade(which) {
+        document.getElementById("grade-text").innerHTML = gradeText[which];
+        document.getElementById("btn-oem").className = (which === "oem") ? "active" : "";
+        document.getElementById("btn-generic").className = (which === "generic") ? "active" : "";
+      }
+      (function () {
+        var cv = document.getElementById("mms-bg");
+        if (!cv || !cv.getContext) return;
+        var ctx = cv.getContext("2d");
+        var W = 0, H = 0, t = 0, running = true, truckX = -200;
+        function size() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+        size(); window.addEventListener("resize", size);
+        document.addEventListener("visibilitychange", function () { running = !document.hidden; if (running) requestAnimationFrame(frame); });
+        function frame() {
+          if (!running) return;
+          t += 0.016; truckX += 1.6; if (truckX > W + 220) truckX = -220;
+          var sky = ctx.createLinearGradient(0, 0, 0, H);
+          sky.addColorStop(0, "#2e3d5c"); sky.addColorStop(0.42, "#c97a3a"); sky.addColorStop(0.62, "#e8b45a"); sky.addColorStop(0.621, "#3d5230"); sky.addColorStop(1, "#2c4423");
+          ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = "rgba(255,220,140,0.95)"; ctx.beginPath(); ctx.arc(W * 0.22, H * 0.58, 30, 0, 7); ctx.fill();
+          ctx.fillStyle = "#24381f";
+          for (var p = 0; p < 26; p++) { var px = (p * 61) % W, ph = 34 + (p % 4) * 10; ctx.beginPath(); ctx.moveTo(px, H * 0.62); ctx.lineTo(px + 13, H * 0.62 - ph); ctx.lineTo(px + 26, H * 0.62); ctx.fill(); }
+          var bx = W * 0.70, by = H * 0.60;
+          ctx.fillStyle = "#8a3324"; ctx.fillRect(bx, by - 52, 92, 52);
+          ctx.fillStyle = "#5e2015"; ctx.beginPath(); ctx.moveTo(bx - 8, by - 52); ctx.lineTo(bx + 46, by - 82); ctx.lineTo(bx + 100, by - 52); ctx.fill();
+          ctx.fillStyle = "#f0e6cf"; ctx.fillRect(bx + 34, by - 34, 24, 34);
+          var hx = W * 0.06, hy = H * 0.60;
+          ctx.fillStyle = "#e6dcc2"; ctx.fillRect(hx, hy - 44, 84, 44);
+          ctx.fillStyle = "#4a3a28"; ctx.beginPath(); ctx.moveTo(hx - 6, hy - 44); ctx.lineTo(hx + 42, hy - 68); ctx.lineTo(hx + 90, hy - 44); ctx.fill();
+          ctx.fillStyle = "rgba(255,196,80,0.95)"; ctx.fillRect(hx + 12, hy - 32, 14, 14); ctx.fillRect(hx + 54, hy - 32, 14, 14);
+          ctx.fillStyle = "#6b4f30"; ctx.fillRect(hx - 4, hy - 10, 92, 6);
+          ctx.fillStyle = "#3a3a38"; ctx.fillRect(0, H * 0.78, W, H * 0.13);
+          ctx.strokeStyle = "rgba(240,220,150,0.85)"; ctx.lineWidth = 3; ctx.setLineDash([26, 22]); ctx.lineDashOffset = -t * 40;
+          ctx.beginPath(); ctx.moveTo(0, H * 0.845); ctx.lineTo(W, H * 0.845); ctx.stroke(); ctx.setLineDash([]);
+          ctx.strokeStyle = "rgba(22,40,18,0.8)"; ctx.lineWidth = 3;
+          for (var g = 0; g < 22; g++) { var gx = (g * 113) % W, gy = H * 0.97, sway = Math.sin(t * 1.2 + g) * 5; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + sway, gy - 26 - (g % 3) * 8); ctx.stroke(); }
+          var ty = H * 0.80;
+          ctx.fillStyle = "#274b63"; ctx.fillRect(truckX, ty - 26, 96, 24);
+          ctx.fillRect(truckX + 18, ty - 40, 48, 16);
+          ctx.fillStyle = "#cfe3ee"; ctx.fillRect(truckX + 24, ty - 37, 16, 11); ctx.fillRect(truckX + 44, ty - 37, 16, 11);
+          ctx.fillStyle = "#141414"; ctx.beginPath(); ctx.arc(truckX + 20, ty, 10, 0, 7); ctx.arc(truckX + 78, ty, 10, 0, 7); ctx.fill();
+          ctx.fillStyle = "rgba(255,230,150,0.95)"; ctx.fillRect(truckX + 94, ty - 20, 5, 7);
+          ctx.fillStyle = "rgba(200,40,30,0.95)"; ctx.fillRect(truckX - 3, ty - 20, 4, 7);
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      })();
+    </script>
+  </body>
+</html>
